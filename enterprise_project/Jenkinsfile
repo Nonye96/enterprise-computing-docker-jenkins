@@ -9,7 +9,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo '========== CHECKOUT =========='
@@ -20,22 +19,28 @@ pipeline {
         stage('Build') {
             steps {
                 echo '========== BUILD =========='
-                bat 'npm install'
-                bat 'npm run build'
+                dir('enterprise_project') {
+                    bat 'npm install'
+                    bat 'npm run build'
+                }
             }
         }
 
         stage('Test') {
             steps {
                 echo '========== TEST =========='
-                bat 'npm test -- --watchAll=false'
+                dir('enterprise_project') {
+                    bat 'npm test -- --watchAll=false'
+                }
             }
         }
 
         stage('Docker Build') {
             steps {
                 echo '========== DOCKER BUILD =========='
-                bat 'docker build -t %IMAGE_NAME%:latest .'
+                dir('enterprise_project') {
+                    bat 'docker build -t %IMAGE_NAME%:latest .'
+                }
             }
         }
 
