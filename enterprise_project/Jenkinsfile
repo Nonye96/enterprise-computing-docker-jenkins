@@ -1,0 +1,64 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'group2-react-app'
+        CONTAINER_NAME = 'group2-react-container'
+        APP_PORT = '3000'
+        CI = 'true'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo '========== CHECKOUT =========='
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo '========== BUILD =========='
+                bat 'npm install'
+                bat 'npm run build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo '========== TEST =========='
+                bat 'npm test -- --watchAll=false'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                echo '========== DOCKER BUILD =========='
+                bat 'docker build -t %IMAGE_NAME%:latest .'
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                echo '========== RUN CONTAINER =========='
+                bat 'docker stop %CONTAINER_NAME% || exit /b 0'
+                bat 'docker rm %CONTAINER_NAME% || exit /b 0'
+                bat 'docker run -d --name %CONTAINER_NAME% -p %APP_PORT%:3000 %IMAGE_NAME%:latest'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo '========== PIPELINE FINISHED =========='
+            echo "Build ID: ${BUILD_ID}"
+        }
+        success {
+            echo 'SUCCESS: Pipeline completed successfully'
+        }
+        failure {
+            echo 'ERROR: Pipeline failed. Check logs above.'
+        }
+    }
+}
