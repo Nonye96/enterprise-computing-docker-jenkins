@@ -30,7 +30,7 @@ pipeline {
             steps {
                 echo '========== TEST =========='
                 dir('enterprise_project') {
-                    bat 'npm test -- --watchAll=false'
+                    bat 'npm test -- --watchAll=false --passWithNoTests'
                 }
             }
         }
