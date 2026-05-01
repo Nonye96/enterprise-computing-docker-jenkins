@@ -1,69 +1,94 @@
-# Enterprise Computing Project
+# Enterprise Computing Project – React App with Docker & Jenkins
 
-This repository contains a React-based application for the Enterprise Computing Project. The main application lives in the `enterprise_project/` directory and is currently scaffolded with Create React App, providing a clean starting point for future development.
+This project was developed as part of a team-based Enterprise Computing course project.
+
+---
+
+## My Role
+Full-Stack Developer (DevOps Focus)
+
+---
+
+## My Contributions
+- Built and tested Docker image for the React application  
+- Implemented multi-stage Dockerfile for optimized production build  
+- Ran and verified the application inside a Docker container  
+- Contributed to Jenkins CI/CD pipeline setup and documentation  
+- Tested automated build and deployment workflow  
+- Collaborated with team members using Git and GitHub  
+
+---
+
+## Project Overview
+This repository contains a React-based application for the Enterprise Computing Project.  
+The main application lives in the `enterprise_project/` directory and was scaffolded using Create React App.
+
+---
 
 ## Repository Structure
 
-```text
+```
 Enterprise_Computing_Project/
 ├── README.md
 ├── LICENSE
-└── enterprise_project/
-    ├── package.json
-    ├── package-lock.json
-    ├── public/
-    └── src/
+├── enterprise_project/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── public/
+│   └── src/
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
 ```
+
+---
 
 ## Tech Stack
 
-- React 19
-- Create React App (`react-scripts`)
-- Testing Library
-- Web Vitals
+- React  
+- Node.js  
+- Docker  
+- Jenkins  
+- Git & GitHub  
+
+---
 
 ## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
 
 ### Installation
 
 ```bash
 cd enterprise_project
 npm install
-```
 
-### Run the Development Server
-
-```bash
-cd enterprise_project
+Run the Application
 npm start
-```
+The application will run at:
+http://localhost:3000
 
-The application will be available at `http://localhost:3000`.
+Docker Usage
+Build Docker Image
+docker build -t react-app .
 
-## Available Scripts
+Run Container
+docker run -d -p 3000:3000 react-app
 
-Run the following commands from the `enterprise_project/` directory:
+I/CD Pipeline (Jenkins)
 
-- `npm start` starts the local development server.
-- `npm test` launches the test runner.
-- `npm run build` creates a production build in `enterprise_project/build`.
-- `npm run eject` exposes the Create React App configuration files permanently.
+The Jenkins pipeline automates the following steps:
 
-## Current Project Status
+Checkout code from GitHub
+Install dependencies
+Build the React application
+Run tests
+Build Docker image
+Deploy and run container
 
-The app currently uses the default Create React App starter template. The main implementation entry point is [enterprise_project/src/App.js](/Users/test/Documents/GitHub/Enterprise_Computing_Project/enterprise_project/src/App.js), and styling begins in [enterprise_project/src/App.css](/Users/test/Documents/GitHub/Enterprise_Computing_Project/enterprise_project/src/App.css).
+Outcome
+Successfully containerized a React application using Docker
+Automated build and deployment using Jenkins CI/CD
+Improved consistency and reliability of application deployment
 
-## Development Notes
-
-- Root-level documentation is kept in this file.
-- The application source code is inside `enterprise_project/`.
-- The generated app README at `enterprise_project/README.md` still contains the default Create React App reference documentation.
-
-## License
-
-This project is distributed under the terms described in [LICENSE](/Users/test/Documents/GitHub/Enterprise_Computing_Project/LICENSE).
+Note
+This project was completed as part of a team.
+This repository is a personal fork showcasing my individual contributions.
